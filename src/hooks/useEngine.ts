@@ -7,14 +7,12 @@ import { countErrors } from "../utils/helpers";
 export type State = "start" | "run" | "finish";
 
 const NUMBER_OF_WORDS = 12;
-const COUNTDOWN_SECONDS = 30;
 
 const useEngine = () => {
   const [state, setState] = useState<State>("start");
   const { words, updateWords } = useWords(NUMBER_OF_WORDS);
-
-  const { timeLeft, startCountdown, resetCountdown } =
-    useCount(COUNTDOWN_SECONDS);
+  const [timeCountdown, setTimeCoutDown] = useState(60);
+  const { timeLeft, startCountdown, resetCountdown } = useCount(timeCountdown);
 
   const { typed, cursor, clearTyped, resetTotalTyped, totalTyped } = useTypings(
     state !== "finish"
@@ -70,7 +68,16 @@ const useEngine = () => {
     clearTyped();
   }, [clearTyped, updateWords, resetCountdown, resetTotalTyped]);
 
-  return { state, words, timeLeft, typed, errors, totalTyped, restart };
+  return {
+    state,
+    words,
+    timeLeft,
+    typed,
+    errors,
+    totalTyped,
+    restart,
+    setTimeCoutDown,
+  };
 };
 
 export default useEngine;
